@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Default accent: Emerald */
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --accent-text: #047857;
+    --accent-soft: #ecfdf5;
+    --accent-ring: rgba(16, 185, 129, 0.25);
+
+    /* Heatmap 5-level scale (Light) */
+    --heat-0: #e4e4e7;
+    --heat-1: #a7f3d0;
+    --heat-2: #34d399;
+    --heat-3: #10b981;
+    --heat-4: #047857;
+  }
+
+  .dark {
+    --accent: #10b981;
+    --accent-hover: #34d399;
+    --accent-text: #34d399;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+    --accent-ring: rgba(52, 211, 153, 0.28);
+
+    /* Heatmap 5-level scale (Dark) */
+    --heat-0: #27272a;
+    --heat-1: #064e3b;
+    --heat-2: #047857;
+    --heat-3: #10b981;
+    --heat-4: #6ee7b7;
+  }
+
+  /* Pro Theme: Ocean Cobalt */
+  :root[data-accent="cobalt"] {
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-text: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-ring: rgba(59, 130, 246, 0.25);
+    --heat-1: #bfdbfe;
+    --heat-2: #60a5fa;
+    --heat-3: #3b82f6;
+    --heat-4: #1d4ed8;
+  }
+  .dark[data-accent="cobalt"] {
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-text: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.15);
+    --accent-ring: rgba(96, 165, 250, 0.28);
+    --heat-1: #1e3a8a;
+    --heat-2: #1d4ed8;
+    --heat-3: #3b82f6;
+    --heat-4: #93c5fd;
+  }
+
+  /* Pro Theme: Amber Gold */
+  :root[data-accent="amber"] {
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --accent-text: #b45309;
+    --accent-soft: #fffbeb;
+    --accent-ring: rgba(245, 158, 11, 0.25);
+    --heat-1: #fde68a;
+    --heat-2: #fbbf24;
+    --heat-3: #f59e0b;
+    --heat-4: #b45309;
+  }
+  .dark[data-accent="amber"] {
+    --accent: #f59e0b;
+    --accent-hover: #fbbf24;
+    --accent-text: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.15);
+    --accent-ring: rgba(251, 191, 36, 0.28);
+    --heat-1: #78350f;
+    --heat-2: #b45309;
+    --heat-3: #f59e0b;
+    --heat-4: #fde68a;
+  }
+
+  /* Pro Theme: Violet Dusk */
+  :root[data-accent="violet"] {
+    --accent: #8b5cf6;
+    --accent-hover: #7c3aed;
+    --accent-text: #6d28d9;
+    --accent-soft: #f5f3ff;
+    --accent-ring: rgba(139, 92, 246, 0.25);
+    --heat-1: #ddd6fe;
+    --heat-2: #a78bfa;
+    --heat-3: #8b5cf6;
+    --heat-4: #6d28d9;
+  }
+  .dark[data-accent="violet"] {
+    --accent: #8b5cf6;
+    --accent-hover: #a78bfa;
+    --accent-text: #a78bfa;
+    --accent-soft: rgba(139, 92, 246, 0.16);
+    --accent-ring: rgba(167, 139, 250, 0.28);
+    --heat-1: #4c1d95;
+    --heat-2: #6d28d9;
+    --heat-3: #8b5cf6;
+    --heat-4: #ddd6fe;
+  }
+
+  /* Pro Theme: Rose Quartz */
+  :root[data-accent="rose"] {
+    --accent: #f43f5e;
+    --accent-hover: #e11d48;
+    --accent-text: #be123c;
+    --accent-soft: #fff1f2;
+    --accent-ring: rgba(244, 63, 94, 0.25);
+    --heat-1: #fecdd3;
+    --heat-2: #fb7185;
+    --heat-3: #f43f5e;
+    --heat-4: #be123c;
+  }
+  .dark[data-accent="rose"] {
+    --accent: #f43f5e;
+    --accent-hover: #fb7185;
+    --accent-text: #fb7185;
+    --accent-soft: rgba(244, 63, 94, 0.15);
+    --accent-ring: rgba(251, 113, 133, 0.28);
+    --heat-1: #881337;
+    --heat-2: #be123c;
+    --heat-3: #f43f5e;
+    --heat-4: #fecdd3;
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.accent-bg {
+  background-color: var(--accent);
+}
+.accent-bg-hover:hover {
+  background-color: var(--accent-hover);
+}
+.accent-text {
+  color: var(--accent-text);
+}
+.accent-soft {
+  background-color: var(--accent-soft);
+}
+.accent-border {
+  border-color: var(--accent);
+}
+.accent-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Subtle horizontal scrollbar for year heatmap */
+.heatmap-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.heatmap-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.heatmap-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(113, 113, 122, 0.35);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

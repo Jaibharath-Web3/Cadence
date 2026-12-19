@@ -1,0 +1,6 @@
+{
+  "name": "Cadence",
+  "description": "Minimalist daily habit tracker with a full-year GitHub-style contribution heatmap, streaks, leaderboard, Firebase cloud sync, Gemini AI help desk, PWA widget support, and Rust & Play Store launch blueprints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
